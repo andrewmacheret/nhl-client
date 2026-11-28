@@ -30,7 +30,11 @@ That API only allows requests from `https://andrewmacheret.com` (CORS), so openi
 
 ## Deploy
 
-Pushes to `master` copy `www/` to `s3://andrewmacheret.com/projects/nhl` and clear the CloudFront cache through GitHub Actions (see `.github/workflows/deploy.yml`). The workflow signs in to AWS with GitHub OIDC using the IAM role in the `AWS_ROLE_ARN` repo variable.
+Pushes to `master` copy `www/` to `s3://andrewmacheret.com/projects/nhl` and clear the CloudFront cache through GitHub Actions (see `.github/workflows/deploy.yml`). The workflow signs in to AWS with GitHub OIDC using the IAM role in the `AWS_ROLE_ARN` repo variable, and reads the CloudFront distribution ID from the `CLOUDFRONT_DISTRIBUTION_ID` repo variable.
+
+## Run your own copy
+
+Follow the [shared steps](https://github.com/andrewmacheret/andrewmacheret.com#running-your-own-copy-of-a-project) for hosting and the deploy workflow. My API only answers pages on `andrewmacheret.com`, so also run your own copy of [nhl-server-lambda](https://github.com/andrewmacheret/nhl-server-lambda#run-your-own-copy), and change its URL in `www/index.js`, the `preconnect` link in `www/index.html`, and `www/healthcheck/index.html`.
 
 ## Health check
 
