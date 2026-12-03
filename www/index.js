@@ -71,7 +71,7 @@
   };
 
   var pageUrl = function(team, date) {
-    return '?team=' + encodeURIComponent(team) + '&date=' + encodeURIComponent(date);
+    return location.pathname + '?team=' + encodeURIComponent(team) + '&date=' + encodeURIComponent(date);
   };
 
   // Responses by page URL, so days you've seen or that were fetched ahead show up right away
